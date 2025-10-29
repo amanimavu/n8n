@@ -7,5 +7,16 @@ services:
         env_file: .env
         volumes:
             - n8n_data:/home/node/.n8n
+    zrok:
+        image: openziti/zrok
+        restart: unless-stopped
+        user: "${UID}"
+        env_file: .env
+        volumes:
+            - ${HOME}/.zrok:/home/ziggy/.zrok
+        environment:
+            PFXLOG_NO_JSON: "true"
+        command: share reserved "automation" --headless
 volumes:
     n8n_data:
+    zrok_data:
